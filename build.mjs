@@ -186,6 +186,9 @@ function localHtml(name, entry) {
 const YEAR = new Date(`${data.meta.generated}T00:00:00Z`).getUTCFullYear();
 const UPDATED = monthYear(data.meta.generated);
 const RATE_DATE = longDate(data.meta.rateDate);
+// The Census Bureau API terms of service require this sentence, word for word, to be shown prominently
+// in any application that uses the API (https://www.census.gov/data/developers/about/terms-of-service.html).
+const CENSUS_NOTICE = 'This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.';
 // Path prefix when the site is served from a sub-path (e.g. https://user.github.io/repo-name/).
 // Leave empty for a custom domain at the root. Override with --base for tests.
 const BASE = (arg('--base') ?? config.basePath ?? '').replace(/\/+$/, '');
@@ -237,7 +240,7 @@ ${body.replace('<main>', '<main id="main" tabindex="-1">')}
 <h2>Mortgage calculators by state</h2>
 <ul class="statelinks">${stateLinks}</ul>
 <div class="foot-links"><a href="${BASE}/methodology/">Methodology</a><a href="${BASE}/about/">About</a><a href="${BASE}/privacy/">Privacy policy</a><a href="${BASE}/disclaimer/">Disclaimer</a><a href="${BASE}/contact/">Contact</a></div>
-<p>Mortgage rate: Freddie Mac Primary Mortgage Market Survey, via FRED, Federal Reserve Bank of St. Louis (week of ${esc(RATE_DATE)}). Housing and income figures: U.S. Census Bureau, American Community Survey ${esc(data.meta.acsLabel)} 5-year estimates.</p>
+<p>Mortgage rate: Freddie Mac Primary Mortgage Market Survey, via FRED, Federal Reserve Bank of St. Louis (week of ${esc(RATE_DATE)}). Housing and income figures: U.S. Census Bureau, American Community Survey ${esc(data.meta.acsLabel)} 5-year estimates. ${CENSUS_NOTICE}</p>
 <p>These calculators give estimates for planning only. They are not a loan offer, and ${esc(config.siteName)} is not a lender or financial advisor. &copy; ${YEAR} ${esc(config.siteName)}.</p>
 </div></footer>
 <script src="${BASE}/assets/app.js" defer></script>
@@ -584,6 +587,7 @@ function staticPages() {
 <li><strong>Home values:</strong> median value of owner-occupied homes, Census Bureau American Community Survey ${esc(data.meta.acsLabel)} 5-year estimates (table B25077).</li>
 <li><strong>Property tax:</strong> median real estate taxes paid by homeowners, same survey (table B25103). The effective rate is the median tax divided by the median home value.</li>
 <li><strong>Income:</strong> median household income, same survey (table B19013).</li>
+<li><strong>Census Bureau notice:</strong> ${CENSUS_NOTICE} Rates and payments shown here are our own calculations from the published figures.</li>
 ${COUNTIES.size ? `<li><strong>County figures:</strong> the same two tables (B25077 and B25103) for each county, ${esc(COUNTY_LABEL)} estimates. Counties with fewer than ${MIN_OWNER_HOMES} owner-occupied homes (table B25003) are left out because estimates from so few homes are less reliable. A county's effective rate is its median tax paid divided by its median home value. It is not the official rate the county publishes. The highest and lowest counties named in the page text come only from counties with at least ${HEADLINE_OWNER_HOMES.toLocaleString('en-US')} owner-occupied homes, when the data says how many there are.</li>\n` : ''}</ul>
 <h2>Assumptions you can change</h2>
 <ul>

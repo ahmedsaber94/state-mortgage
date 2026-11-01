@@ -472,3 +472,17 @@ test('calculator note tells visitors a picked county replaces the state average'
   const methodology = await readFile(path.join(out, 'methodology/index.html'), 'utf8');
   assert.match(methodology, /at least 2,000 owner-occupied homes/);
 });
+
+test('every page carries the Census Bureau API notice required by its terms of service', async () => {
+  const { out, res } = await buildSynthetic();
+  assert.equal(res.status, 0, res.stderr);
+  const notice = 'This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.';
+  const files = await htmlFiles(out);
+  assert.equal(files.length, 57); // the 56 pages in the sitemap plus 404.html
+  for (const f of files) {
+    const html = await readFile(f, 'utf8');
+    assert.ok(html.includes(notice), `${path.relative(out, f)} has no Census Bureau API notice`);
+  }
+  const methodology = await readFile(path.join(out, 'methodology/index.html'), 'utf8');
+  assert.match(methodology, /Rates and payments shown here are our own calculations from the published figures\./);
+});
