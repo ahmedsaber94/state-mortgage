@@ -457,7 +457,7 @@ ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 
   // Search results cut titles at about 60 characters and descriptions at about 160, so keep both inside that.
   const title = `${s.name} Mortgage Calculator: Taxes & Insurance (${YEAR})`;
-  const description = `Calculate your monthly ${s.name} mortgage payment with property taxes and home insurance. Adjust the down payment and interest rate to compare payment breakdowns.`;
+  const description = `Calculate your monthly ${s.name} mortgage payment with property taxes and home insurance. Change the rate or down payment to compare costs.`;
   const urlPath = `/mortgage-calculator/${s.slug}/`;
   return {
     urlPath,
