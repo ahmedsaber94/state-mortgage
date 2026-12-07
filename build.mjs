@@ -398,6 +398,11 @@ async function statePage(s) {
 <div class="hero">
 <h1>${esc(s.name)} mortgage calculator</h1>
 <p class="lede">Estimate your monthly payment for a home in ${esc(s.name)}, with property tax at the state average of ${pct(s.eff)} and home insurance included. Rates use the ${RATE}% national 30-year average from Freddie Mac (week of ${esc(RATE_DATE)}).</p>
+<div role="navigation" aria-label="On this page" style="display:flex;flex-wrap:wrap;gap:0 1rem">
+<a href="#calc" style="display:inline-flex;align-items:center;min-height:44px">Calculator</a>
+<a href="#ledger" style="display:inline-flex;align-items:center;min-height:44px">Payment breakdown</a>
+${countySection ? '<a href="#counties" style="display:inline-flex;align-items:center;min-height:44px">Property taxes by county</a>' : ''}
+</div>
 </div>
 <div class="tool">
 ${calcForm({
@@ -452,7 +457,7 @@ ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 
   // Search results cut titles at about 60 characters and descriptions at about 160, so keep both inside that.
   const title = `${s.name} Mortgage Calculator: Taxes & Insurance (${YEAR})`;
-  const description = `Estimate your ${s.name} mortgage payment with property tax (${pct(s.eff)} average rate) and home insurance, using the current ${RATE}% 30-year rate.`;
+  const description = `Calculate your monthly ${s.name} mortgage payment with property taxes and home insurance. Adjust the down payment and interest rate to compare payment breakdowns.`;
   const urlPath = `/mortgage-calculator/${s.slug}/`;
   return {
     urlPath,
