@@ -344,7 +344,7 @@ async function statePage(s) {
       pool === cl
         ? `Rates run from ${pct(lo.eff)} in ${esc(lo.n)} to ${pct(hi.eff)} in ${esc(hi.n)}`
         : `Among the ${pool.length} ${many} with at least ${HEADLINE_OWNER_HOMES.toLocaleString('en-US')} owner-occupied homes, rates run from ${pct(lo.eff)} in ${esc(lo.n)} to ${pct(hi.eff)} in ${esc(hi.n)}`;
-    countySelect = `<label class="field wide" style="margin-bottom:16px">${One}<select name="county"><option value="">${esc(s.name)} average</option>${cl
+    countySelect = `<label class="field wide" id="calculator-county" tabindex="-1" style="margin-bottom:16px">${One}<select name="county"><option value="">${esc(s.name)} average</option>${cl
       .map((c, i) => `<option value="${i}">${esc(c.n)}</option>`)
       .join('')}</select><small>Loads the ${one}'s median home value and property tax rate.</small></label>`;
     countyNoteLink = ` (see the <a href="#counties">${one} table</a> below)`;
@@ -356,7 +356,7 @@ async function statePage(s) {
       .join('');
     countySection = `<section class="block wide" id="counties">
 <h2>Property tax by ${one} in ${esc(s.name)}</h2>
-<p>Property tax is set locally, so what you pay depends on where in ${esc(s.name)} you buy. The table shows the effective rate for the ${cl.length} ${many} with enough Census data: the median real estate tax paid by homeowners divided by the median home value. ${range}, against ${pct(s.eff)} for the state as a whole. Pick a ${one} in the calculator above to start from its figures.</p>
+<p>Property tax is set locally, so what you pay depends on where in ${esc(s.name)} you buy. The table shows the effective rate for the ${cl.length} ${many} with enough Census data: the median real estate tax paid by homeowners divided by the median home value. ${range}, against ${pct(s.eff)} for the state as a whole. <a href="#calculator-county">Choose a ${one} in the calculator</a> to use its median home value and property tax rate.</p>
 <label class="field filter">Find a ${one}<span class="affix"><input id="county-filter" type="search" autocomplete="off" placeholder="Type a name"></span></label>
 <div class="tablewrap"><table id="county-table">
 <caption class="sr-only">Effective property tax rate by ${one} in ${esc(s.name)}</caption>
@@ -457,7 +457,9 @@ ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 
   // Search results cut titles at about 60 characters and descriptions at about 160, so keep both inside that.
   const title = `${s.name} Mortgage Calculator: Taxes & Insurance (${YEAR})`;
-  const description = `Calculate your monthly ${s.name} mortgage payment with property taxes and home insurance. Change the rate or down payment to compare costs.`;
+  const description = countySection
+    ? `Estimate your ${s.name} mortgage payment with taxes and insurance. Compare local property taxes and use your area’s figures in the calculator.`
+    : `Calculate your monthly ${s.name} mortgage payment with property taxes and home insurance. Change the rate or down payment to compare costs.`;
   const urlPath = `/mortgage-calculator/${s.slug}/`;
   return {
     urlPath,
